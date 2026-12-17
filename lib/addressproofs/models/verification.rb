@@ -27,7 +27,7 @@ module AddressProofs
 
     attr_accessor :expected_address
 
-    # The signing link to send to the customer, while pending. Single-use.
+    # The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
     attr_accessor :url
 
     attr_accessor :redirect_url

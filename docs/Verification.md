@@ -10,7 +10,7 @@
 | **customer_ref** | **String** |  |  |
 | **chain** | **String** |  | [optional] |
 | **expected_address** | **String** |  | [optional] |
-| **url** | **String** | The signing link to send to the customer, while pending. Single-use. | [optional] |
+| **url** | **String** | The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] |
 | **redirect_url** | **String** |  | [optional] |
 | **metadata** | **Hash&lt;String, Object&gt;** |  | [optional] |
 | **created_at** | **Time** |  |  |
@@ -45,7 +45,7 @@ instance = AddressProofs::Verification.new(
   customer_ref: null,
   chain: null,
   expected_address: null,
-  url: null,
+  url: https://verify.addressproofs.com/#v&#x3D;ver_3kQ9dX2mPq7a&amp;k&#x3D;9f8c1e0b6d4a2c7e5f3b1a9d8c6e4f2a,
   redirect_url: null,
   metadata: null,
   created_at: null,

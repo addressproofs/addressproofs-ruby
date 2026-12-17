@@ -8,4 +8,4 @@ script:
   - bundle install --path vendor/bundle
   - bundle exec rspec
   - gem build addressproofs.gemspec
-  - gem install ./addressproofs-1.0.0.gem
+  - gem install ./addressproofs-1.0.1.gem

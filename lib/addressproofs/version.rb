@@ -11,5 +11,5 @@ Generator version: 7.28.0
 =end
 
 module AddressProofs
-  VERSION = '1.0.1'
+  VERSION = '1.1.0'
 end

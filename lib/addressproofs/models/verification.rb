@@ -27,7 +27,7 @@ module AddressProofs
 
     attr_accessor :expected_address
 
-    # The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
+    # The signing link to send to the customer, while pending. Single-use. Always null for read-only keys and in webhooks, since the link authorizes submitting a proof. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
     attr_accessor :url
 
     attr_accessor :redirect_url
@@ -56,6 +56,9 @@ module AddressProofs
 
     # The wallet or device name, as reported.
     attr_accessor :wallet
+
+    # What the proof shows: control means the customer can move funds, view_only means they can see payments to the address but not spend from it, and null means nothing is proven yet (or the verification failed, expired or was canceled).
+    attr_accessor :proves
 
     # The exact statement the customer signed.
     attr_accessor :statement
@@ -123,6 +126,7 @@ module AddressProofs
         :'signature_format' => :'signature_format',
         :'method' => :'method',
         :'wallet' => :'wallet',
+        :'proves' => :'proves',
         :'statement' => :'statement',
         :'checks' => :'checks',
         :'on_chain_checks' => :'on_chain_checks',
@@ -167,6 +171,7 @@ module AddressProofs
         :'signature_format' => :'String',
         :'method' => :'String',
         :'wallet' => :'String',
+        :'proves' => :'String',
         :'statement' => :'String',
         :'checks' => :'Array<String>',
         :'on_chain_checks' => :'Array<String>',
@@ -195,6 +200,7 @@ module AddressProofs
         :'signature_format',
         :'method',
         :'wallet',
+        :'proves',
         :'statement',
         :'xpub',
         :'failure_reason',
@@ -318,6 +324,10 @@ module AddressProofs
         self.wallet = attributes[:'wallet']
       end
 
+      if attributes.key?(:'proves')
+        self.proves = attributes[:'proves']
+      end
+
       if attributes.key?(:'statement')
         self.statement = attributes[:'statement']
       end
@@ -407,6 +417,8 @@ module AddressProofs
       return false if @customer_ref.nil?
       return false if @created_at.nil?
       return false if @expires_at.nil?
+      proves_validator = EnumAttributeValidator.new('String', ["control", "view_only"])
+      return false unless proves_validator.valid?(@proves)
       true
     end
 
@@ -470,6 +482,16 @@ module AddressProofs
       @expires_at = expires_at
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] proves Object to be assigned
+    def proves=(proves)
+      validator = EnumAttributeValidator.new('String', ["control", "view_only"])
+      unless validator.valid?(proves)
+        fail ArgumentError, "invalid value for \"proves\", must be one of #{validator.allowable_values}."
+      end
+      @proves = proves
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -493,6 +515,7 @@ module AddressProofs
           signature_format == o.signature_format &&
           method == o.method &&
           wallet == o.wallet &&
+          proves == o.proves &&
           statement == o.statement &&
           checks == o.checks &&
           on_chain_checks == o.on_chain_checks &&
@@ -514,7 +537,7 @@ module AddressProofs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, status, customer_ref, chain, expected_address, url, redirect_url, metadata, created_at, expires_at, submitted_at, completed_at, address, wire_chain, signature_format, method, wallet, statement, checks, on_chain_checks, xpub, failure_reason, statement_note, language, ai_review, test_payment, review].hash
+      [id, object, status, customer_ref, chain, expected_address, url, redirect_url, metadata, created_at, expires_at, submitted_at, completed_at, address, wire_chain, signature_format, method, wallet, proves, statement, checks, on_chain_checks, xpub, failure_reason, statement_note, language, ai_review, test_payment, review].hash
     end
 
     # Builds the object from hash

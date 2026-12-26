@@ -10,7 +10,7 @@
 | **customer_ref** | **String** |  |  |
 | **chain** | **String** |  | [optional] |
 | **expected_address** | **String** |  | [optional] |
-| **url** | **String** | The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] |
+| **url** | **String** | The signing link to send to the customer, while pending. Single-use. Always null for read-only keys and in webhooks, since the link authorizes submitting a proof. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] |
 | **redirect_url** | **String** |  | [optional] |
 | **metadata** | **Hash&lt;String, Object&gt;** |  | [optional] |
 | **created_at** | **Time** |  |  |
@@ -22,6 +22,7 @@
 | **signature_format** | **String** | How it was proven, e.g. eip191, bip137, bip322-simple, ton-proof, test-payment, screenshot, declaration. | [optional] |
 | **method** | **String** | How the customer proved it, e.g. wallet, walletconnect, hardware, air-gapped, multisig, xpub, test-payment, screenshot, declaration. | [optional] |
 | **wallet** | **String** | The wallet or device name, as reported. | [optional] |
+| **proves** | **String** | What the proof shows: control means the customer can move funds, view_only means they can see payments to the address but not spend from it, and null means nothing is proven yet (or the verification failed, expired or was canceled). | [optional] |
 | **statement** | **String** | The exact statement the customer signed. | [optional] |
 | **checks** | **Array&lt;String&gt;** | What the server verified. | [optional] |
 | **on_chain_checks** | **Array&lt;String&gt;** | Checks that depend on the chain&#39;s state, for you to confirm where relevant. | [optional] |
@@ -57,6 +58,7 @@ instance = AddressProofs::Verification.new(
   signature_format: null,
   method: null,
   wallet: null,
+  proves: null,
   statement: null,
   checks: null,
   on_chain_checks: null,

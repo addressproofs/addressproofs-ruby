@@ -143,7 +143,7 @@ module AddressProofs
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @type.nil?
-      type_validator = EnumAttributeValidator.new('String', ["invalid_request", "authentication_error", "not_found", "conflict", "gone", "unprocessable", "rate_limited", "credits_exhausted", "account_suspended", "internal_error"])
+      type_validator = EnumAttributeValidator.new('String', ["invalid_request", "authentication_error", "not_found", "conflict", "gone", "unprocessable", "rate_limited", "credits_exhausted", "account_suspended", "insufficient_scope", "internal_error"])
       return false unless type_validator.valid?(@type)
       return false if @message.nil?
       true
@@ -152,7 +152,7 @@ module AddressProofs
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] type Object to be assigned
     def type=(type)
-      validator = EnumAttributeValidator.new('String', ["invalid_request", "authentication_error", "not_found", "conflict", "gone", "unprocessable", "rate_limited", "credits_exhausted", "account_suspended", "internal_error"])
+      validator = EnumAttributeValidator.new('String', ["invalid_request", "authentication_error", "not_found", "conflict", "gone", "unprocessable", "rate_limited", "credits_exhausted", "account_suspended", "insufficient_scope", "internal_error"])
       unless validator.valid?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
       end
